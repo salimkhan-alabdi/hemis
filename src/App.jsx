@@ -1,9 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
-import { questions as internat } from "./data/questions_internat.js";
-import { questions as monetar } from "./data/questions_monetar.js";
-import { questions as commerce } from "./data/commerce_banks.js";
-import { questions as audit } from "./data/audit.js";
-import { questions as market } from "./data/financemarket.js";
+import { questions as financialCenters } from "./data/financial_centers.js";
+import { questions as bankManagement } from "./data/bank_management.js";
 
 // ---------- утилиты ----------
 function shuffleArray(array) {
@@ -212,11 +209,8 @@ export default function App() {
   const toggleDark = () => setDarkMode((d) => !d);
 
   const subjects = [
-    { name: "Международное банковское дело", data: internat },
-    { name: "Монетарная политика", data: monetar },
-    { name: "Коммерческие банки", data: commerce },
-    { name: "Аудит", data: audit },
-    { name: "Финансовые рынки", data: market },
+    { name: "Финансовые центры", data: financialCenters },
+    { name: "Банковский менеджмент", data: bankManagement },
   ];
 
   if (selected) {
