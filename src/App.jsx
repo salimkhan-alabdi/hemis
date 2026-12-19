@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
-import { questions as financialCenters } from "./data/financial_centers.js";
-import { questions as bankManagement } from "./data/bank_management.js";
+import { questions as valuation } from "./data/valuation.js";
+import { questions as investments } from "./data/investments.js";
 
 // ---------- утилиты ----------
 function shuffleArray(array) {
@@ -66,18 +66,16 @@ function QuizApp({ allQuestions, subject, onBack, darkMode, toggleDark }) {
 
   return (
     <div
-      className={`p-6 max-w-3xl mx-auto ${
-        darkMode ? "bg-gray-900 text-gray-100" : "bg-white text-gray-900"
-      }`}
+      className={`p-6 max-w-3xl mx-auto ${darkMode ? "bg-gray-900 text-gray-100" : "bg-white text-gray-900"
+        }`}
     >
       <div className="flex justify-between items-center mb-4">
         <button
           onClick={onBack}
-          className={`px-3 py-1 text-sm rounded-lg ${
-            darkMode
-              ? "bg-gray-700 hover:bg-gray-600"
-              : "bg-gray-300 hover:bg-gray-400"
-          }`}
+          className={`px-3 py-1 text-sm rounded-lg ${darkMode
+            ? "bg-gray-700 hover:bg-gray-600"
+            : "bg-gray-300 hover:bg-gray-400"
+            }`}
         >
           ← Назад
         </button>
@@ -88,11 +86,10 @@ function QuizApp({ allQuestions, subject, onBack, darkMode, toggleDark }) {
           </p>
           <button
             onClick={toggleDark}
-            className={`px-2 py-1 text-sm rounded-lg border ${
-              darkMode
-                ? "bg-gray-800 border-gray-600 hover:bg-gray-700"
-                : "bg-gray-100 border-gray-300 hover:bg-gray-200"
-            }`}
+            className={`px-2 py-1 text-sm rounded-lg border ${darkMode
+              ? "bg-gray-800 border-gray-600 hover:bg-gray-700"
+              : "bg-gray-100 border-gray-300 hover:bg-gray-200"
+              }`}
           >
             {darkMode ? "☀️" : "🌙"}
           </button>
@@ -121,11 +118,10 @@ function QuizApp({ allQuestions, subject, onBack, darkMode, toggleDark }) {
           return (
             <div
               key={qi}
-              className={`border p-4 rounded-lg ${
-                darkMode
-                  ? "border-gray-700 bg-gray-800"
-                  : "border-gray-300 bg-gray-50"
-              }`}
+              className={`border p-4 rounded-lg ${darkMode
+                ? "border-gray-700 bg-gray-800"
+                : "border-gray-300 bg-gray-50"
+                }`}
             >
               <p className="font-medium mb-3">
                 {qi + 1}. {q.text}
@@ -170,9 +166,8 @@ function QuizApp({ allQuestions, subject, onBack, darkMode, toggleDark }) {
 
               {finished && userAnswer != null && (
                 <p
-                  className={`mt-2 font-medium ${
-                    isCorrect ? "text-green-500" : "text-red-500"
-                  }`}
+                  className={`mt-2 font-medium ${isCorrect ? "text-green-500" : "text-red-500"
+                    }`}
                 >
                   {isCorrect
                     ? "✅ Ты выбрал правильно"
@@ -203,14 +198,14 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [darkMode, setDarkMode] = useState(
     window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches,
+    window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
 
   const toggleDark = () => setDarkMode((d) => !d);
 
   const subjects = [
-    { name: "Финансовые центры", data: financialCenters },
-    { name: "Банковский менеджмент", data: bankManagement },
+    { name: "Оценка стоимости", data: valuation },
+    { name: "Инвестиции", data: investments },
   ];
 
   if (selected) {
@@ -236,21 +231,19 @@ export default function App() {
 
   return (
     <div
-      className={`${
-        darkMode
-          ? "dark bg-gray-900 text-gray-100"
-          : "bg-gray-100 text-gray-900"
-      } p-8 text-center min-h-screen`}
+      className={`${darkMode
+        ? "dark bg-gray-900 text-gray-100"
+        : "bg-gray-100 text-gray-900"
+        } p-8 text-center min-h-screen`}
     >
       <div className="flex justify-between items-center mb-6 max-w-xl mx-auto">
         <h1 className="text-2xl font-bold">Выбери предмет</h1>
         <button
           onClick={toggleDark}
-          className={`px-3 py-1 rounded-lg border ${
-            darkMode
-              ? "bg-gray-800 border-gray-700 hover:bg-gray-700"
-              : "bg-white border-gray-300 hover:bg-gray-200"
-          }`}
+          className={`px-3 py-1 rounded-lg border ${darkMode
+            ? "bg-gray-800 border-gray-700 hover:bg-gray-700"
+            : "bg-white border-gray-300 hover:bg-gray-200"
+            }`}
         >
           {darkMode ? "☀️" : "🌙"}
         </button>
@@ -261,11 +254,10 @@ export default function App() {
           <button
             key={subj.name}
             onClick={() => setSelected(subj)}
-            className={`px-4 py-3 rounded-lg text-white ${
-              darkMode
-                ? "bg-blue-700 hover:bg-blue-600"
-                : "bg-blue-600 hover:bg-blue-700"
-            }`}
+            className={`px-4 py-3 rounded-lg text-white ${darkMode
+              ? "bg-blue-700 hover:bg-blue-600"
+              : "bg-blue-600 hover:bg-blue-700"
+              }`}
           >
             {subj.name}
           </button>
